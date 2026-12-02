@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Calendar, Download, Eye, ExternalLink, FileArchive, FileSpreadsheet, FileText, FileType2, Github, MoreVertical, Pencil, Presentation, Star, Trash2 } from "lucide-react";
 
@@ -48,6 +49,7 @@ function getDocumentMeta(dataUrl: string) {
 }
 
 export function ProjectCard({ project, onEdit, onRequestDelete, index = 0 }: ProjectCardProps) {
+   const [isExpanded, setIsExpanded] = useState(false);
   const techs = parseTech(project.techStack);
   const isDone = project.status === "Selesai";
   const isOfficeDocument = project.category === "Microsoft Office";
@@ -148,9 +150,27 @@ export function ProjectCard({ project, onEdit, onRequestDelete, index = 0 }: Pro
 
           <h3 className="line-clamp-1 font-semibold tracking-tight">{project.title}</h3>
 
-          <p className="flex-1 text-sm leading-relaxed text-muted-foreground line-clamp-3">
-            {project.description}
-          </p>
+          <div className="flex flex-1 flex-col gap-2">
+            <p
+              className={cn(
+                "text-sm leading-relaxed text-muted-foreground",
+                isExpanded ? "whitespace-pre-line" : "line-clamp-3"
+              )}
+            >
+              {project.description}
+            </p>
+
+            {project.description.length > 120 && (
+              <button
+                type="button"
+                onClick={() => setIsExpanded(!isExpanded)}
+                aria-expanded={isExpanded}
+                className="w-fit text-sm font-semibold text-purple-600 transition-colors hover:text-purple-500 dark:text-purple-400 dark:hover:text-purple-300"
+              >
+                {isExpanded ? "Lihat lebih sedikit" : "Lihat selengkapnya"}
+              </button>
+            )}
+          </div>
 
           {/* Tech stack — maksimal 4 + sisa */}
           <div className="flex flex-wrap gap-1.5">
