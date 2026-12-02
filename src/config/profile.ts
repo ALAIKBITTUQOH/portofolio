@@ -11,7 +11,7 @@ export const profile = {
   /** Inisial untuk logo/monogram di navbar */
   monogram: "AB",
 
-  roleLine: "FreshGraduate | Aspiring Full-Stack Developer",
+  roleLine: "Informatika Graduate | Aspiring Full-Stack Developer",
 
   tagline:
     "Saya adalah lulusan S1 Informatika yang memiliki minat di bidang pengembangan website, aplikasi, dan teknologi informasi. Memiliki pengalaman dalam membangun proyek aplikasi berbasis web dan game edukasi, serta praktik langsung di bidang jaringan komputer. Didukung sertifikasi BNSP Junior Cyber Security, saya memiliki semangat untuk terus belajar, mengembangkan keterampilan, dan berkontribusi melalui solusi teknologi yang inovatif. Saat ini, saya terbuka untuk kesempatan kerja full-time maupun kontrak.",
